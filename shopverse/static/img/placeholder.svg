@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Product image placeholder">
+  <rect width="600" height="600" fill="#ece8dc"/>
+  <circle cx="300" cy="250" r="92" fill="#146b5f" opacity=".2"/>
+  <path d="M120 455 258 316l78 78 52-52 92 113z" fill="#146b5f" opacity=".35"/>
+  <text x="300" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" fill="#151515">ShopVerse</text>
+</svg>

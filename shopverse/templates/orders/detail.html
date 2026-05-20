@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} | ShopVerse{% endblock %}
+{% block content %}
+<section class="page-head"><h1>Order #{{ order.id }}</h1><span class="status">{{ order.get_status_display }}</span></section>
+<section class="cart-layout">
+  <div class="cart-items">
+    {% for item in order.items.all %}
+      <article class="cart-item"><img src="{{ item.product.primary_image }}" alt="{{ item.product_name }}"><div><h3>{{ item.product_name }}</h3><p>{{ item.quantity }} × ₹{{ item.price }}</p></div><strong>₹{{ item.line_total }}</strong></article>
+    {% endfor %}
+  </div>
+  <aside class="summary">
+    <h2>Shipping</h2>
+    <p>{{ order.full_name }}<br>{{ order.address }}<br>{{ order.city }}, {{ order.state }} {{ order.postal_code }}</p>
+    <p><span>Payment ref</span><strong>{{ order.payment_reference|default:"Pending" }}</strong></p>
+    <p class="total"><span>Total</span><strong>₹{{ order.total }}</strong></p>
+  </aside>
+</section>
+{% endblock %}

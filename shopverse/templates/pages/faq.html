@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}FAQ | ShopVerse{% endblock %}
+{% block content %}
+<section class="page-head"><h1>FAQ</h1></section>
+<section class="faq-list">
+  <details open><summary>How does payment work?</summary><p>This build includes a demo payment page. Swap the payment view with Stripe or Razorpay SDK calls for production.</p></details>
+  <details><summary>Can I use PostgreSQL?</summary><p>Yes. Configure DB_ENGINE and database environment variables in .env.</p></details>
+  <details><summary>Does inventory update?</summary><p>Stock is reduced inside the checkout transaction when the order is created.</p></details>
+  <details><summary>Where is the REST API?</summary><p>Products are available at /api/products/ and JWT tokens at /api/token/.</p></details>
+</section>
+{% endblock %}

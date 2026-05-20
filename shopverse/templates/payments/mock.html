@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Demo Payment | ShopVerse{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <form method="post" action="{% url 'payments:complete' order.id %}" class="form-card payment-card">
+    {% csrf_token %}
+    <h1>Demo Payment</h1>
+    <p>Order #{{ order.id }}</p>
+    <strong class="detail-price">₹{{ order.total }}</strong>
+    <label>Card number<input value="4242 4242 4242 4242" readonly></label>
+    <label>Expiry<input value="12/30" readonly></label>
+    <label>CVV<input value="123" readonly></label>
+    <button class="btn full">Pay now</button>
+  </form>
+</section>
+{% endblock %}

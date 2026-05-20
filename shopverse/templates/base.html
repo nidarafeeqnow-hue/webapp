@@ -1,0 +1,64 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ShopVerse modern Django e-commerce platform">
+  <title>{% block title %}ShopVerse{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <div class="toast-stack" id="toast-stack">
+    {% for message in messages %}
+      <div class="toast {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="{% url 'products:home' %}">ShopVerse</a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Toggle menu">☰</button>
+      <div class="nav-links" data-menu>
+        <a href="{% url 'products:list' %}">Shop</a>
+        <a href="{% url 'products:faq' %}">FAQ</a>
+        <a href="{% url 'products:contact' %}">Contact</a>
+        {% if user.is_staff %}<a href="{% url 'products:admin_dashboard' %}">Dashboard</a>{% endif %}
+      </div>
+      <form class="nav-search" action="{% url 'products:list' %}">
+        <input name="q" value="{{ request.GET.q }}" placeholder="Search products">
+      </form>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+        <a class="cart-link" href="{% url 'cart:detail' %}">Cart <span id="cart-count">{{ cart_count }}</span></a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:dashboard' %}">Account</a>
+          <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button class="link-btn">Logout</button></form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}">Login</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <section>
+      <h2>ShopVerse</h2>
+      <p>Modern essentials, curated deals, and a checkout experience that gets out of your way.</p>
+    </section>
+    <form method="post" action="{% url 'products:newsletter' %}" class="newsletter">
+      {% csrf_token %}
+      <label for="newsletter-email">Newsletter</label>
+      <div><input id="newsletter-email" name="email" type="email" placeholder="you@example.com" required><button>Subscribe</button></div>
+    </form>
+  </footer>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | ShopVerse{% endblock %}
+{% block content %}
+<section class="page-head"><h1>Admin Dashboard</h1><a class="btn" href="/admin/">Django admin</a></section>
+<section class="dashboard-grid">
+  <article class="metric"><span>Products</span><strong>{{ metrics.products }}</strong></article>
+  <article class="metric"><span>Orders</span><strong>{{ metrics.orders }}</strong></article>
+  <article class="metric"><span>Revenue</span><strong>₹{{ metrics.revenue }}</strong></article>
+  <article class="metric"><span>Subscribers</span><strong>{{ metrics.subscribers }}</strong></article>
+</section>
+<section class="section two-col">
+  <div><h2>Recent Orders</h2>{% include "orders/_order_table.html" with orders=recent_orders %}</div>
+  <div><h2>Low Stock</h2>{% for product in low_stock %}<article class="mini-row"><span>{{ product.name }}</span><strong>{{ product.stock }}</strong></article>{% empty %}<p>Inventory looks healthy.</p>{% endfor %}</div>
+</section>
+{% endblock %}

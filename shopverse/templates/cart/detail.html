@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Cart | ShopVerse{% endblock %}
+{% block content %}
+<section class="page-head"><h1>Your Cart</h1></section>
+<section class="cart-layout">
+  <div class="cart-items">
+    {% for item in cart.items.all %}
+      <article class="cart-item" data-cart-item>
+        <img src="{{ item.product.primary_image }}" alt="{{ item.product.name }}">
+        <div>
+          <h3>{{ item.product.name }}</h3>
+          <p>₹{{ item.product.price }}</p>
+          <form class="ajax-quantity-form" method="post" action="{% url 'cart:update' item.id %}">
+            {% csrf_token %}
+            <input name="quantity" type="number" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}">
+            <button class="btn small">Update</button>
+          </form>
+          <a href="{% url 'cart:remove' item.id %}">Remove</a>
+        </div>
+        <strong data-line-total>₹{{ item.line_total }}</strong>
+      </article>
+    {% empty %}
+      <p>Your cart is empty. <a href="{% url 'products:list' %}">Start shopping</a>.</p>
+    {% endfor %}
+  </div>
+  <aside class="summary">
+    <h2>Summary</h2>
+    <p><span>Subtotal</span><strong>₹{{ cart.subtotal }}</strong></p>
+    <p><span>Discount</span><strong>₹{{ cart.discount }}</strong></p>
+    <p class="total"><span>Total</span><strong id="cart-total">₹{{ cart.total }}</strong></p>
+    <form method="post" action="{% url 'cart:coupon' %}" class="coupon-form">
+      {% csrf_token %}
+      <input name="code" placeholder="Coupon code">
+      <button>Apply</button>
+    </form>
+    <a class="btn full" href="{% url 'orders:checkout' %}">Checkout</a>
+  </aside>
+</section>
+{% endblock %}

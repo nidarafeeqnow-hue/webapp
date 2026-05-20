@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Create Account | ShopVerse{% endblock %}
+{% block content %}
+<section class="auth-shell"><form method="post" class="form-card">{% csrf_token %}<h1>Create account</h1>{{ form.as_p }}<button class="btn">Register</button></form></section>
+{% endblock %}

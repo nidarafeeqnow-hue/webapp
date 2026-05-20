@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Wishlist | ShopVerse{% endblock %}
+{% block content %}
+<section class="page-head"><h1>Wishlist</h1></section>
+<section class="section product-grid">
+  {% for item in items %}{% with product=item.product %}{% include "products/_product_card.html" %}{% endwith %}
+  {% empty %}<p>Your wishlist is empty.</p>{% endfor %}
+</section>
+{% endblock %}

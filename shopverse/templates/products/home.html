@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}ShopVerse | Modern E-commerce{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Fresh drops every week</p>
+    <h1>ShopVerse</h1>
+    <p>Discover sharp electronics, lifestyle essentials, and everyday upgrades from a production-ready Django storefront.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{% url 'products:list' %}">Shop collection</a>
+      <a class="btn ghost" href="{% url 'products:faq' %}">How it works</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="/static/img/hero-lifestyle.png" alt="Aesthetic lifestyle product arrangement">
+    <span>Curated essentials</span>
+  </div>
+</section>
+
+<section class="promo-band">
+  <div>
+    <p class="eyebrow">Limited edit</p>
+    <h2>Designed for daily rituals, packed for modern living.</h2>
+    <p>Shop curated pieces with refined textures, warm details, and fast checkout from cart to confirmation.</p>
+  </div>
+  <a class="btn" href="{% url 'products:list' %}?sort=rating">Explore top picks</a>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Featured Products</h2><a href="{% url 'products:list' %}">View all</a></div>
+  <div class="product-grid">
+    {% for product in featured %}
+      {% include "products/_product_card.html" %}
+    {% empty %}
+      <p>No featured products yet. Load the sample data to fill the storefront.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="category-band">
+  <div class="section-head"><h2>Shop By Mood</h2></div>
+  <div class="category-strip">
+    {% for category in categories %}
+      <a href="{% url 'products:list' %}?category={{ category.slug }}">{{ category.name }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Just Arrived</h2></div>
+  <div class="product-grid">
+    {% for product in latest %}
+      {% include "products/_product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Shop | ShopVerse{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Shop</h1>
+  <form class="filter-bar">
+    <input name="q" value="{{ query }}" placeholder="Search catalog">
+    <select name="category">
+      <option value="">All categories</option>
+      {% for category in categories %}<option value="{{ category.slug }}">{{ category.name }}</option>{% endfor %}
+    </select>
+    <select name="sort">
+      <option value="">Newest</option>
+      <option value="price_asc">Price: low to high</option>
+      <option value="price_desc">Price: high to low</option>
+      <option value="rating">Top rated</option>
+    </select>
+    <button class="btn">Filter</button>
+  </form>
+</section>
+<section class="section">
+  <div class="product-grid">
+    {% for product in page_obj %}
+      {% include "products/_product_card.html" %}
+    {% empty %}
+      <p>No products match your filters.</p>
+    {% endfor %}
+  </div>
+  <div class="pagination">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

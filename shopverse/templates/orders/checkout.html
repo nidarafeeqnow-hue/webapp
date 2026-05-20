@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Checkout | ShopVerse{% endblock %}
+{% block content %}
+<section class="page-head"><h1>Checkout</h1></section>
+<section class="cart-layout">
+  <form method="post" class="form-card">{% csrf_token %}<h2>Shipping details</h2>{{ form.as_p }}<button class="btn">Continue to payment</button></form>
+  <aside class="summary">
+    <h2>Order Summary</h2>
+    {% for item in cart.items.all %}<p><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>₹{{ item.line_total }}</strong></p>{% endfor %}
+    <p><span>Discount</span><strong>₹{{ cart.discount }}</strong></p>
+    <p class="total"><span>Total</span><strong>₹{{ cart.total }}</strong></p>
+  </aside>
+</section>
+{% endblock %}
